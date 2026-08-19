@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: session-04-ai-agent-demo
+
+  profiles:
+    active: cloud  # (local | cloud)
+
+  config:
+    import: optional:file:env.yml
+
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.autoconfigure.ollama.OllamaAutoConfiguration
+      - org.springframework.ai.autoconfigure.openai.OpenAiAutoConfiguration
+
+logging:
+  level:
+    com.example.agent: DEBUG
